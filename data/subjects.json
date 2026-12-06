@@ -1,0 +1,6 @@
+[
+  {"id":"english","name":"English","textbook":"Santoor","short":"Santoor","icon":"📖","color":"#4d7cff","status":"12 chapter titles verified; learning content pending","officialUrl":"https://ncert.nic.in/textbook.php?cesa1=0-12","downloadUrl":"https://ncert.nic.in/textbook/pdf/cesa1dd.zip"},
+  {"id":"hindi","name":"Hindi","textbook":"Veena","short":"वीणा / Veena","icon":"📚","color":"#ff9d2e","status":"Textbook title verified; chapter titles pending","officialUrl":"https://ncert.nic.in/textbook.php?chve1=0-18","downloadUrl":"https://ncert.nic.in/textbook/pdf/chve1dd.zip"},
+  {"id":"mathematics","name":"Mathematics","textbook":"Maths Mela","short":"Maths Mela","icon":"🔢","color":"#43b87a","status":"Textbook title verified; sample lesson is not an official chapter","officialUrl":"https://ncert.nic.in/textbook.php?cemm1=0-14","downloadUrl":"https://ncert.nic.in/textbook/pdf/cemm1dd.zip"},
+  {"id":"evs","name":"Environmental Studies","textbook":"Our Wondrous World","short":"Our Wondrous World","icon":"🌳","color":"#8c63d9","status":"Textbook title verified; chapter titles pending","officialUrl":"https://ncert.nic.in/textbook.php?ceev1=0-12","downloadUrl":"https://ncert.nic.in/textbook/pdf/ceev1dd.zip"}
+]

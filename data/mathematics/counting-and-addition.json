@@ -1,0 +1,36 @@
+{
+  "id":"counting-addition",
+  "subjectId":"mathematics",
+  "chapterNumber":"Sample",
+  "title":"Counting and Addition",
+  "textbookName":"Official chapter name to verify",
+  "edition":"Current edition to verify",
+  "officialSourceUrl":"https://ncert.nic.in/textbook.php",
+  "status":"Draft - not claimed as a verified chapter",
+  "learningObjectives":[
+    "Count objects accurately",
+    "Add two small numbers",
+    "Explain addition using objects",
+    "Solve a simple real-life addition problem"
+  ],
+  "englishExplanation":"Addition means putting two groups together. When we put 3 apples and 4 apples together, we count all the apples. We write this as 3 + 4 = 7.",
+  "hindiExplanation":"जोड़ का अर्थ है दो समूहों को मिलाना। जब हम 3 सेब और 4 सेब मिलाते हैं, तो हम सभी सेब गिनते हैं। इसे 3 + 4 = 7 लिखते हैं।",
+  "vocabulary":[
+    {"word":"Add","meaning":"To put groups together","hindi":"जोड़ना","example":"Add 3 and 4."},
+    {"word":"Sum","meaning":"The answer in addition","hindi":"योग","example":"The sum of 3 and 4 is 7."},
+    {"word":"Total","meaning":"All objects together","hindi":"कुल","example":"The total is 7 apples."}
+  ],
+  "comic":[
+    {"english":"My basket has 3 apples.","hindi":"मेरी टोकरी में 3 सेब हैं।","object":"🍎","scene":"A fruit basket"},
+    {"english":"Bunny has 4 apples too.","hindi":"बनी के पास भी 4 सेब हैं।","object":"🍎🍎","scene":"A friendly meeting"},
+    {"english":"Let us put every apple together.","hindi":"आओ सभी सेब एक साथ रखें।","object":"➕","scene":"The two baskets meet"},
+    {"english":"Count all the apples: 7.","hindi":"सभी सेब गिनो: 7।","object":"🍎","scene":"A basket of seven apples"}
+  ],
+  "practice":[
+    {"type":"mcq","question":"What is 3 + 4?","options":["5","6","7","8"],"answer":"7","explanation":"Three apples and four apples make seven apples."},
+    {"type":"mcq","question":"What is 5 + 2?","options":["6","7","8","9"],"answer":"7","explanation":"When 5 is joined with 2, the sum is 7."},
+    {"type":"truefalse","question":"6 + 1 = 8","options":["True","False"],"answer":"False","explanation":"6 + 1 equals 7."},
+    {"type":"fill","question":"The sum of 4 and 4 is ___.","options":["6","7","8","9"],"answer":"8","explanation":"Four groups of objects plus four more make eight."},
+    {"type":"mcq","question":"Riya has 2 pencils. Aman gives her 3 more. How many pencils now?","options":["4","5","6","7"],"answer":"5","explanation":"2 plus 3 equals 5 pencils."}
+  ]
+}

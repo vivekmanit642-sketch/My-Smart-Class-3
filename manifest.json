@@ -1,0 +1,13 @@
+{
+  "name": "My Smart Class 3",
+  "short_name": "Smart Class 3",
+  "description": "Learn, play, practice and grow.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#4d7cff",
+  "icons": [
+    {"src":"assets/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}

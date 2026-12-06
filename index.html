@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4d7cff">
+  <title>My Smart Class 3</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button class="brand" id="home-brand" aria-label="Go to home">
+      <span class="brand-mark" aria-hidden="true">MSC</span>
+      <span><strong>My Smart Class 3</strong><small>Learn • Play • Practice • Grow</small></span>
+    </button>
+    <button class="character-chip" id="character-chip" aria-label="Change favourite character">
+      <span id="character-avatar" aria-hidden="true">🤖</span>
+      <span id="character-name">Robo</span>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1"></main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="nav-item active" data-route="home"><span>🏠</span><b>Home</b></button>
+    <button class="nav-item" data-route="subjects"><span>📚</span><b>Subjects</b></button>
+    <button class="nav-item" data-route="games"><span>🎮</span><b>Games</b></button>
+    <button class="nav-item" data-route="progress"><span>📊</span><b>Progress</b></button>
+  </nav>
+
+  <dialog id="character-dialog" aria-labelledby="character-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div><small>Choose your guide</small><h2 id="character-title">Favourite Character</h2></div>
+        <button class="icon-button" value="cancel" aria-label="Close">✕</button>
+      </div>
+      <div class="character-grid" id="character-grid"></div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>

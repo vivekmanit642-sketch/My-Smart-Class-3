@@ -1,0 +1,8 @@
+[
+  {"id":"robo","name":"Robo","icon":"🤖","description":"Friendly robot"},
+  {"id":"bunny","name":"Bunny","icon":"🐰","description":"Curious rabbit"},
+  {"id":"superkid","name":"Super Kid","icon":"🦸","description":"Young superhero"},
+  {"id":"dino","name":"Dino","icon":"🦕","description":"Friendly dinosaur"},
+  {"id":"kitty","name":"Kitty","icon":"🐱","description":"Creative cat"},
+  {"id":"mini","name":"Mini","icon":"🧒","description":"Young explorer"}
+]
