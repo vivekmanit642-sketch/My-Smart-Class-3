@@ -61,7 +61,7 @@ function renderRoute() {
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.route === route[0]));
   if (route[0] === "subjects") renderSubjects();
   else if (route[0] === "chapters") renderChapters(route[1]);
-  else if (route[0] === "lesson") renderLesson(route[1] || "read");
+  else if (route[0] === "lesson") renderLesson(route[1] || "read", route[2], Number(route[3]));
   else if (route[0] === "progress") renderProgress();
   else if (route[0] === "games") renderGames();
   else renderHome();
@@ -88,7 +88,7 @@ function renderHome() {
           <div class="subject-icon">${s.icon}</div><h3>${escapeHtml(s.name)}</h3>
           <p>${escapeHtml(s.short)}</p>
           <div class="progress-track"><span style="width:${s.id === "mathematics" ? overallProgress() : 0}%"></span></div>
-          <small>${s.id === "mathematics" ? "1 sample chapter" : s.id === "english" ? "12 source-verified chapters" : "Chapter list pending verification"}</small>
+          <small>${s.id === "mathematics" ? "1 sample lesson + 13 official chapter links" : s.chapterCount ? `${s.chapterCount} official chapter links` : "Chapter list pending verification"}</small>
         </button>`).join("")}
     </div>
     <div class="section-title"><h2>My learning</h2></div>
@@ -129,7 +129,14 @@ function renderChapters(subjectId) {
     content = `<div class="chapter-grid"><button class="chapter-card" id="open-chapter">
       <span class="chapter-number">SAMPLE CHAPTER</span><h3>${escapeHtml(state.chapter.title)}</h3>
       <span class="status-pill">${escapeHtml(state.chapter.status)}</span>
-    </button></div>`;
+      <p><small>Reusable original learning sample</small></p>
+    </button>${Array.from({length: subject.chapterCount - 1}, (_, i) => i + 1).map(number => `
+      <article class="chapter-card">
+        <span class="chapter-number">OFFICIAL CHAPTER ${number + 1}</span>
+        <h3>Chapter ${number + 1}</h3>
+        <span class="status-pill">Title pending verification</span>
+        <p><a class="secondary" href="https://ncert.nic.in/textbook/pdf/${subject.pdfPrefix}${String(number + 1).padStart(2,"0")}.pdf" target="_blank" rel="noopener">Open official PDF</a></p>
+      </article>`).join("")}</div>`;
   } else if (subjectId === "english") {
     content = `<div class="chapter-grid">${state.englishChapters.map(chapter => `
       <article class="chapter-card">
@@ -140,14 +147,19 @@ function renderChapters(subjectId) {
         <a class="secondary" href="${escapeHtml(chapter.officialPdf)}" target="_blank" rel="noopener">Open official chapter</a>
       </article>`).join("")}</div>`;
   } else {
-    content = `<div class="panel"><h2>${escapeHtml(subject.textbook)}</h2>
-      <p>Official textbook title verified by the NCERT portal. Chapter titles, sequences and learning objectives are still pending verification.</p>
-      <p><strong>Status:</strong> ${escapeHtml(subject.status)}</p>
-      <a class="primary" href="${escapeHtml(subject.officialUrl)}" target="_blank" rel="noopener">Open official NCERT textbook</a>
-      <a class="secondary" href="${escapeHtml(subject.downloadUrl)}" target="_blank" rel="noopener">Official textbook ZIP</a></div>`;
+    content = `<div class="chapter-grid">${Array.from({length: subject.chapterCount}, (_, i) => i + 1).map(number => `
+      <article class="chapter-card">
+        <span class="chapter-number">CHAPTER ${number}</span>
+        <h3>${escapeHtml(subject.textbook)} — Chapter ${number}</h3>
+        <span class="status-pill">Official PDF available</span>
+        <p><small>Title pending; original study guide view available.</small></p>
+        <a class="secondary" href="https://ncert.nic.in/textbook/pdf/${subject.pdfPrefix}${String(number).padStart(2,"0")}.pdf" target="_blank" rel="noopener">Official chapter</a>
+        <button class="primary study-guide-button" data-subject="${subject.id}" data-chapter="${number}" style="margin-top:8px">Open study guide</button>
+      </article>`).join("")}</div>`;
   }
   main.innerHTML = `<div class="section-title"><div><span class="eyebrow">${escapeHtml(subject.name)}</span><h2>Chapters</h2></div></div>${content}`;
   if (subjectId === "mathematics") document.querySelector("#open-chapter").onclick = openChapter;
+  document.querySelectorAll(".study-guide-button").forEach(button => button.onclick = () => location.hash = `#lesson/read/${button.dataset.subject}/${button.dataset.chapter}`);
 }
 
 function openChapter() {
@@ -158,7 +170,105 @@ function openChapter() {
   location.hash = "#lesson/read";
 }
 
-function renderLesson(tab) {
+function subjectStudyGuideContent(subjectId, chapterNumber) {
+  const subject = state.subjects.find(s => s.id === subjectId);
+  const common = {
+    english: {
+      title: "Read carefully",
+      explanation: "Use the official chapter to observe the story or passage. Identify the main idea, important new words and supporting details.",
+      hindi: "अधिकृत पाठ को ध्यान से पढ़ें। कहानी या विषय की मुख्य बात, नए शब्द और महत्वपूर्ण विवरण पहचानें।",
+      objective: "Understand the chapter and answer questions using evidence from the text.",
+      game: "Find three important details and arrange them in the correct order.",
+      word: "main idea",
+      meaning: "The most important point in a text"
+    },
+    hindi: {
+      title: "ध्यान से पढ़ें",
+      explanation: "अधिकृत पाठ पढ़कर मुख्य विचार, भाव और नए शब्द पहचानें। वाक्यों का अर्थ अपने शब्दों में लिखें।",
+      hindi: "पाठ से किसी महत्वपूर्ण घटना या विचार को चुनकर अपने मित्र को सरल भाषा में सुनाएँ।",
+      objective: "पाठ का अर्थ समझना और विवरणों को सही क्रम में रखना",
+      game: "तीन मुख्य विचार चुनकर सही क्रम में रखें।",
+      word: "मुख्य विचार",
+      meaning: "पाठ में बताई गई सबसे महत्वपूर्ण बात"
+    },
+    mathematics: {
+      title: "Understand and calculate",
+      explanation: "Read the official chapter, identify the mathematical idea and represent it with objects or drawings before calculating.",
+      hindi: "अधिकृत पाठ पढ़कर गणितीय विचार पहचानें और चित्र या वस्तुओं से समझें।",
+      objective: "Apply the chapter concept accurately and explain the method.",
+      game: "Solve a real-life problem using the chapter concept.",
+      word: "concept",
+      meaning: "A mathematical idea or method"
+    },
+    evs: {
+      title: "Observe and explore",
+      explanation: "Study the official chapter and connect its ideas with plants, animals, people or surroundings near you.",
+      hindi: "अधिकृत पाठ से पौधों, जीव-जंतुओं, लोगों या आसपास के वातावरण के बारे में समझें।",
+      objective: "Observe, classify and explain a real-life environmental idea.",
+      game: "Sort three objects or observations into the correct natural or human-made group.",
+      word: "observation",
+      meaning: "Something learned by careful looking or watching"
+    }
+  };
+  return { subject, ...(common[subjectId] || common.english) };
+}
+
+function renderSubjectStudyGuide(tab, subjectId, chapterNumber) {
+  const guide = subjectStudyGuideContent(subjectId, chapterNumber);
+  const subject = guide.subject;
+  main.innerHTML = `
+    <section class="lesson-header"><div><span class="eyebrow">${escapeHtml(subject.name)} • Chapter ${chapterNumber}</span><h1>${escapeHtml(subject.textbook)} — Chapter ${chapterNumber}</h1></div><strong>${state.character.icon} ${escapeHtml(state.character.name)}</strong></section>
+    <div class="learning-tabs" role="tablist">
+      <button class="learning-tab ${tab === "read" ? "active" : ""}" data-tab="read" role="tab"><span>📖</span>READ</button>
+      <button class="learning-tab ${tab === "watch" ? "active" : ""}" data-tab="watch" role="tab"><span>💬</span>WATCH</button>
+      <button class="learning-tab ${tab === "play" ? "active" : ""}" data-tab="play" role="tab"><span>🎮</span>PLAY</button>
+      <button class="learning-tab ${tab === "practice" ? "active" : ""}" data-tab="practice" role="tab"><span>✏️</span>PRACTICE</button>
+    </div><section id="lesson-panel"></section>`;
+  document.querySelectorAll("[data-tab]").forEach(button => button.onclick = () => location.hash = `#lesson/${button.dataset.tab}/${subjectId}/${chapterNumber}`);
+  const panel = document.querySelector("#lesson-panel");
+  if (tab === "watch") {
+    panel.innerHTML = `<section class="panel"><h2>Personalized Learning Comic</h2>
+      <div class="comic-stage"><div class="speech"><strong>${escapeHtml(guide.objective)}</strong><br><span>${escapeHtml(guide.hindi)}</span></div><div class="comic-character">${state.character.icon}</div><div class="comic-object">${subject.icon}</div></div>
+      <button class="primary" id="guide-speak">🔊 Listen</button></section>`;
+    document.querySelector("#guide-speak").onclick = () => speak(`${guide.objective}. ${guide.hindi}`);
+  } else if (tab === "play") {
+    panel.innerHTML = `<section class="panel"><h2>Chapter Adventure</h2><div class="game-box"><span style="font-size:64px">${subject.icon}</span><h3>${escapeHtml(guide.game)}</h3><p>Complete the task in your copy, then explain your answer aloud.</p><button class="primary" id="guide-complete">I completed it</button><div id="guide-result"></div></div></section>`;
+    document.querySelector("#guide-complete").onclick = () => {
+      state.progress.gamesPlayed += 1;
+      state.progress.stars += 1;
+      saveProgress();
+      addHistory(`Completed ${subject.name} Chapter ${chapterNumber} adventure`);
+      document.querySelector("#guide-result").innerHTML = `<div class="feedback">✅ Great work! Explain your answer to verify understanding.</div>`;
+    };
+  } else if (tab === "practice") {
+    panel.innerHTML = `<section class="panel"><h2>Chapter Practice</h2>
+      <div class="concept-grid">
+        <div class="concept-card"><strong>1. Recall</strong><p>Write one fact or idea you remember from this chapter.</p></div>
+        <div class="concept-card"><strong>2. Understand</strong><p>Explain the main idea in your own words.</p></div>
+        <div class="concept-card"><strong>3. Apply</strong><p>${escapeHtml(guide.game)}</p></div>
+      </div><button class="primary" id="guide-practice">Mark practice complete</button><div id="practice-result"></div></section>`;
+    document.querySelector("#guide-practice").onclick = () => {
+      state.progress.correct += 1;
+      saveProgress();
+      addHistory(`Practised ${subject.name} Chapter ${chapterNumber}`);
+      document.querySelector("#practice-result").innerHTML = `<div class="feedback">✅ Practice saved. Review in My Progress.</div>`;
+    };
+  } else {
+    panel.innerHTML = `<article class="panel"><h2>${escapeHtml(guide.title)}</h2>
+      <p>${escapeHtml(guide.explanation)}</p><p lang="hi">${escapeHtml(guide.hindi)}</p>
+      <h3>Learning objective</h3><div class="concept-card">${escapeHtml(guide.objective)}</div>
+      <h3>Important word</h3><div class="concept-card"><strong>${escapeHtml(guide.word)}</strong><p>${escapeHtml(guide.meaning)}</p></div>
+      <a class="primary" href="https://ncert.nic.in/textbook/pdf/${subject.pdfPrefix}${String(chapterNumber).padStart(2,"0")}.pdf" target="_blank" rel="noopener">Open official chapter PDF</a>
+      <button class="secondary" id="print-guide" style="margin-left:8px">Print study guide</button></article>`;
+    document.querySelector("#print-guide").onclick = () => window.print();
+  }
+}
+
+function renderLesson(tab, subjectId, chapterNumber) {
+  if (subjectId && chapterNumber) {
+    renderSubjectStudyGuide(tab, subjectId, chapterNumber);
+    return;
+  }
   const chapter = state.chapter;
   main.innerHTML = `
     <section class="lesson-header"><div><span class="eyebrow">Mathematics • ${escapeHtml(chapter.chapterNumber)}</span><h1>${escapeHtml(chapter.title)}</h1></div><strong>${state.character.icon} ${escapeHtml(state.character.name)}</strong></section>

@@ -25,6 +25,9 @@
 - [x] Add session-specific practice/test scoring and retry
 - [x] Verify all 12 Santoor chapter titles and official PDF URLs
 - [x] Add verified English chapter navigation
+- [x] Add visible Hindi chapter navigation and study guides
+- [x] Add visible Mathematics chapter links and sample lesson
+- [x] Add visible EVS chapter navigation and study guides
 
 ## In Progress
 - [ ] Verify NCERT editions and chapter sequences

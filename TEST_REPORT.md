@@ -20,6 +20,10 @@ Browser automation passed for:
 - English official textbook source screen
 - Progress import and rendered imported totals
 - English chapter navigation with 12 verified chapter titles
+- Hindi navigation with 18 official chapter links
+- Mathematics navigation with 14 official chapter links
+- EVS navigation with 12 official chapter links
+- Hindi study guide with four learning tabs
 
 The following tests remain:
 - Incorrect-answer feedback

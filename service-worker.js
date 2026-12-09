@@ -1,4 +1,4 @@
-const CACHE = "msc-v4";
+const CACHE = "msc-v5";
 const CORE = [
   "./","./index.html","./offline.html","./manifest.json","./css/style.css","./js/app.js",
   "./data/subjects.json","./data/characters.json","./data/english/chapters.json","./data/mathematics/counting-and-addition.json",

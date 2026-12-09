@@ -3,9 +3,9 @@
 | Area | Status | Notes |
 |---|---|---|
 | English | Chapter list verified | Santoor Class 3 has 12 source-verified chapter titles and official chapter PDF URLs. Original learning content remains pending |
-| Hindi | Textbook title verified | Official portal identifies Veena (वीणा) for Class 3. Chapter names and sequence remain pending verification |
-| Mathematics | Textbook title verified | Official portal identifies Maths Mela. Counting and addition is an original draft activity, not a claimed official chapter |
-| EVS | Textbook title verified | Official portal identifies Our Wondrous World for Class 3. Chapter names and sequence remain pending verification |
+| Hindi | Chapter navigation implemented | Official Chapter 1–18 PDF links and reusable Hindi study-guide view are available; titles remain pending verification |
+| Mathematics | Chapter navigation implemented | Official Chapter 1–14 PDF links and Counting and Addition original sample lesson are available |
+| EVS | Chapter navigation implemented | Official Chapter 1–12 PDF links and reusable EVS study-guide view are available; titles remain pending verification |
 
 Official source portal: https://ncert.nic.in/textbook.php
 
