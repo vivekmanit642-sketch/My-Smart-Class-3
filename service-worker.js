@@ -1,4 +1,4 @@
-const CACHE = "msc-v7";
+const CACHE = "msc-v8";
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
 });

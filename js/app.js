@@ -88,7 +88,7 @@ function renderHome() {
           <div class="subject-icon">${s.icon}</div><h3>${escapeHtml(s.name)}</h3>
           <p>${escapeHtml(s.short)}</p>
           <div class="progress-track"><span style="width:${s.id === "mathematics" ? overallProgress() : 0}%"></span></div>
-          <small>${s.id === "mathematics" ? "1 sample lesson + 13 official chapter links" : s.chapterCount ? `${s.chapterCount} official chapter links` : "Chapter list pending verification"}</small>
+          <small>${s.chapterCount ? (s.id === "mathematics" ? `1 sample lesson + ${s.chapterCount - 1} official chapter links` : `${s.chapterCount} official chapter links`) : "Chapter list pending verification"}</small>
         </button>`).join("")}
     </div>
     <div class="section-title"><h2>My learning</h2></div>
